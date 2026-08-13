@@ -1,0 +1,91 @@
+import type { Permission, RoleName } from "./types"
+
+// Mapa de permissões por perfil
+export const ROLE_PERMISSIONS: Record<RoleName, Permission[]> = {
+  ADMIN: [
+    "dashboard.view",
+    "mother_orders.view",
+    "mother_orders.manage",
+    "shipments.view",
+    "shipments.manage",
+    "sales.view",
+    "sales.manage",
+    "brokers.view",
+    "brokers.manage",
+    "customers.view",
+    "customers.manage",
+    "products.view",
+    "products.manage",
+    "inventory.view",
+    "finance.view",
+    "finance.manage",
+    "commissions.view",
+    "commissions.manage",
+    "reports.view",
+    "audit.view",
+    "users.manage",
+    "settings.manage",
+  ],
+  FISCAL: [
+    "dashboard.view",
+    "mother_orders.view",
+    "mother_orders.manage",
+    "shipments.view",
+    "shipments.manage",
+    "sales.view",
+    "sales.manage",
+    "brokers.view",
+    "brokers.manage",
+    "customers.view",
+    "customers.manage",
+    "products.view",
+    "products.manage",
+    "inventory.view",
+    "reports.view",
+  ],
+  FINANCEIRO: [
+    "dashboard.view",
+    "mother_orders.view",
+    "sales.view",
+    "brokers.view",
+    "customers.view",
+    "finance.view",
+    "finance.manage",
+    "commissions.view",
+    "commissions.manage",
+    "reports.view",
+  ],
+  GESTOR: [
+    "dashboard.view",
+    "mother_orders.view",
+    "shipments.view",
+    "sales.view",
+    "brokers.view",
+    "customers.view",
+    "products.view",
+    "inventory.view",
+    "finance.view",
+    "commissions.view",
+    "reports.view",
+  ],
+  BROKER: [
+    "dashboard.view",
+    "mother_orders.view",
+    "sales.view",
+    "inventory.view",
+    "finance.view",
+    "commissions.view",
+  ],
+}
+
+export function hasPermission(role: RoleName, permission: Permission): boolean {
+  return ROLE_PERMISSIONS[role]?.includes(permission) ?? false
+}
+
+export const ROLE_LABELS: Record<RoleName, string> = {
+  ADMIN: "Administrador",
+  FISCAL: "Fiscal",
+  FINANCEIRO: "Financeiro",
+  GESTOR: "Gestor",
+  BROKER: "Broker",
+}
